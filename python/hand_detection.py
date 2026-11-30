@@ -58,7 +58,7 @@ def run_hand_tracking_server(
             frame_timestamp_ms = int(time.time() * 1000)
 
             # Check the frame for hands
-            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
+            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
             results = landmarker.detect_for_video(mp_image, frame_timestamp_ms)
 
             # One entry per hand; use top handedness (same as drawing). Higher score first.
